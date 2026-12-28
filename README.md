@@ -1,21 +1,21 @@
-<img src="https://amon-ai.com/amon.svg" alt="AMON-AI ram" width="84">
+<img src="https://amon-ai.com/medaillon.svg" alt="AMON-AI ram" width="152">
 
-# AMON-AI 2.0
+# AMON-AI 2.0.1
 
 How long can your local model sustain its initial speed? AMON-AI (formerly Atlas Expert Analyzer) tracks throughput and checks repeated responses under CPU, Vulkan GPU and combined loads.
 
-[Explore the measurements](https://amon-ai.com/) · [Site en français](https://amon-ai.com/?lang=fr) · [Release history](https://github.com/tramevio/amon-ai/releases)
+[Watch the 60-second demo](https://amon-ai.com/AMON-AI-2.0.1-demo-EN.mp4) · [Explore the measurements](https://amon-ai.com/) · [Site en français](https://amon-ai.com/?lang=fr) · [Release history](https://github.com/tramevio/amon-ai/releases)
 
 ## Windows downloads
 
-[Windows installer](https://amon-ai.com/AMON-AI-v2.0-Setup-x64.exe) · [Portable ZIP](https://amon-ai.com/AMON-AI-v2.0-Windows-x64.zip) · [Interactive demo](https://amon-ai.com/demo.html)
+[Windows installer](https://amon-ai.com/AMON-AI-v2.0.1-Setup-x64.exe) · [Portable ZIP](https://amon-ai.com/AMON-AI-v2.0.1-Windows-x64.zip) · [Interactive demo](https://amon-ai.com/demo.html)
 
 The installer is unsigned. Windows may display a SmartScreen warning. Check your download with `Get-FileHash -Algorithm SHA256 <file>` in PowerShell.
 
 | Windows x64 | SHA-256 |
 | --- | --- |
-| Installer | `6a66d52b1bea6b3052c9a3a057e984b134749fa93440a863e2eb9049918ee5aa` |
-| Portable ZIP | `1e305b0f371ada65517e188d5297e6ecd09f40ed46767a56f5de29182d3f4049` |
+| Installer | `da0b507d8ea29fc6b96c67ca4dc8113133b25b94fbce5954eb7749890ac330ef` |
+| Portable ZIP | `71d66cd7f31734fbc5491cecbbaff7f524706642fd7fca5546a571019c1c48d3` |
 
 Requires Windows x64, AVX2/FMA, WebView2, .NET Framework 4.8 and Visual C++ x64 with OpenMP. Supply your own GGUF weights and LM Studio llama.cpp engines. The Windows builds are hosted on [amon-ai.com](https://amon-ai.com/). GitHub source archives contain documentation only.
 
@@ -25,7 +25,7 @@ Requires Windows x64, AVX2/FMA, WebView2, .NET Framework 4.8 and Visual C++ x64 
 2. Record a short baseline. Keep the model, quantization, prompt, context and power mode fixed.
 3. Run a longer session in Stability Center. Change one setting at a time. Compare throughput over time and matching responses separately.
 
-![AMON-AI qualification dashboard](https://amon-ai.com/interface.webp)
+![AMON-AI qualification dashboard](https://amon-ai.com/interface.webp?v=201)
 
 ## What the demo shows
 
