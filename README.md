@@ -1,32 +1,39 @@
-# Atlas Expert Analyzer
+<img src="https://amon-ai.com/amon.svg" alt="AMON-AI ram" width="84">
 
-**How well does your local model hold up after 30 minutes?** Atlas measures generation speed and checks whether repeated responses match a reference. Run a GGUF model on CPU, Vulkan GPU or both, then inspect individual runs for slowdowns and output changes.
+# AMON-AI 2.0
 
-[Explore the results in English](https://atlas-local-ai.driedmandrill256.chatgpt.site/?lang=en) · [Open the interactive demo](https://atlas-local-ai.driedmandrill256.chatgpt.site/demo.html) · [Report an issue](https://github.com/tramevio/atlas-ai/issues/new)
+How long can your local model sustain its initial speed? AMON-AI (formerly Atlas Expert Analyzer) tracks throughput and checks repeated responses under CPU, Vulkan GPU and combined loads.
 
-## Windows x64 · v1.9.0
+[Explore the measurements](https://amon-ai.com/) · [Site en français](https://amon-ai.com/?lang=fr) · [Release history](https://github.com/tramevio/amon-ai/releases)
 
-[Download the installer](https://atlas-local-ai.driedmandrill256.chatgpt.site/Atlas-v1.9-Setup-x64.exe) or [get the portable ZIP](https://atlas-local-ai.driedmandrill256.chatgpt.site/Atlas-v1.9-Windows-x64.zip). The installer is unsigned and Windows may display a warning. Compare your download with the SHA-256 values below.
+## Windows downloads
 
-| File | SHA-256 |
+[Windows installer](https://amon-ai.com/AMON-AI-v2.0-Setup-x64.exe) · [Portable ZIP](https://amon-ai.com/AMON-AI-v2.0-Windows-x64.zip) · [Interactive demo](https://amon-ai.com/demo.html)
+
+The installer is unsigned. Windows may display a SmartScreen warning. Check your download with `Get-FileHash -Algorithm SHA256 <file>` in PowerShell.
+
+| Windows x64 | SHA-256 |
 | --- | --- |
-| Installer | 4c22b1ad4f618844e966abafb933d8074cebcad29f85ad7004fa2cb1981f0a6c |
-| Portable ZIP | 5b6c56bcb6b445467a28a2270f610f5482ee8f4b43e495ac458f02fa9d40ea93 |
+| Installer | `6a66d52b1bea6b3052c9a3a057e984b134749fa93440a863e2eb9049918ee5aa` |
+| Portable ZIP | `1e305b0f371ada65517e188d5297e6ecd09f40ed46767a56f5de29182d3f4049` |
 
-You need Windows x64, AVX2/FMA, WebView2, .NET Framework 4.8 and Visual C++ x64 with OpenMP. Supply your own GGUF weights and LM Studio llama.cpp engines. The app and demo use French labels. The web demo lets you explore recorded sessions. New hardware tests run in the desktop app.
+Requires Windows x64, AVX2/FMA, WebView2, .NET Framework 4.8 and Visual C++ x64 with OpenMP. Supply your own GGUF weights and LM Studio llama.cpp engines. The Windows builds are hosted on [amon-ai.com](https://amon-ai.com/). GitHub source archives contain documentation only.
 
-## Try it in three steps
+## Run a comparison
 
-1. Open **Stability Center** and select a local model. Start with one minute on CPU or Vulkan.
-2. Repeat with the same model, prompt, context and power source. Change one setting at a time.
-3. Compare median tokens per second, the throughput trace and response fingerprints. Matching fingerprints tell you about repeatability, not factual accuracy.
+1. Open the desktop app and choose a GGUF model. English is the default. Select FR for French. Some reports and diagnostics remain in French.
+2. Record a short baseline. Keep the model, quantization, prompt, context and power mode fixed.
+3. Run a longer session in Stability Center. Change one setting at a time. Compare throughput over time and matching responses separately.
 
-## A slowdown the median missed
+![AMON-AI qualification dashboard](https://amon-ai.com/interface.webp)
 
-In a 30-minute OLMoE session on AC power, all 487 responses matched the reference. Median throughput was 40.24 tokens/s. Between 05:31 and 05:50, five overlapping alerts flagged a drop of more than 20% in the three-run rolling median relative to the first three runs. The trace alone cannot identify the cause.
+## What the demo shows
 
-A [separate five-model test](https://atlas-local-ai.driedmandrill256.chatgpt.site/rapport.html) recorded 38 generations on battery with an Intel Core Ultra 9 285H, Intel Arc Pro 140T and 64 GB RAM. [Download the raw measurements](https://atlas-local-ai.driedmandrill256.chatgpt.site/mesures.json).
+The web demo displays recorded sessions. Hardware testing requires the desktop app. These measurements predate the rebrand.
 
-## Feedback
+- **Atlas 1.9** recorded 38 generations across five models on battery with Vulkan. [Raw measurements](https://amon-ai.com/mesures.json) · [Report in French](https://amon-ai.com/rapport.html)
+- **Atlas 1.8** ran OLMoE for 30 minutes on AC with CPU, GPU and an additional 1 GiB RAM load. All 487 responses matched the reference. Five overlapping throughput alerts occurred. The cause remains unknown.
 
-This repository hosts release information and issue reports. Application source code is not included. When reporting a problem, include your Atlas version, CPU, GPU, RAM, model and quantization, backend, power mode, expected result and steps to reproduce. Remove personal paths, private prompts and credentials before attaching anything.
+## Report an issue
+
+[Open an issue](https://github.com/tramevio/amon-ai/issues/new) with your version, CPU, GPU, RAM, model, quantization, backend, power mode, expected result and steps to reproduce. Remove personal paths, private prompts and credentials before attaching anything.
